@@ -2,6 +2,18 @@
 
 Newest first. Devices only; testers are not named here.
 
+## 2026-12-01 — RADV-Xclipse-upstream v1.9.0 on Xclipse 960 (device-tested, short)
+- **Why:** on Xclipse 960, v1.8.0 showed texture corruption in DX11 games through DXVK. JimVulkan v1.9.0 lists fixes for 960 texture glitches (fe9b894, v1.9.0-RC1) and wrong textures in tessellated geometry (cc87fdf, v1.9.0).
+- **Built:** `radv-xclipse-upstream` pair from JimVulkan v1.9.0 (`cc87fdf`, Mesa 27.0.0-devel, no Mesa overlay), Android half the author's v1.9.0. Fork release rebuilt in place; current build run 46559653932.
+- **Device:** Galaxy S26 (Exynos 2600 / Xclipse 960), Android 17, DroidDeck 0.7.11. Pair imported with the runtime driver bundle import.
+- **Scope:** opening tutorial of each game only, on DroidDeck's on-screen virtual gamepad (no keyboard/mouse): checks that the games start and render, not longer play.
+- **Escape from Duckov:** the v1.8.0 texture corruption is gone on v1.9.0; lighting effects are unstable.
+- **GTA V (Legacy):** the v1.8.0 texture corruption is gone; renders correctly on v1.9.0.
+- **Compared on Mali:** Galaxy Tab S11 (MediaTek Dimensity, Immortalis-G925), same DroidDeck version: neither game shows the corruption and Duckov's lighting is stable, so both issues point to the Xclipse driver rather than DXVK.
+- **Probably not the driver:** in GTA V on the virtual gamepad, the left stick stops responding while L1/L2/R1/R2 is held. Input, not graphics; to report to DroidDeck.
+- **Not tested:** other Xclipse GPUs, ray tracing (upstream: broken on Xclipse 950/960 and can crash the phone on the 960).
+- **Open:** Duckov lighting on the 960. Upstream PR The412Banner/droiddeck-nonadreno-drivers#17 (bump to v1.9.0) waiting for review.
+
 ## 2026-10-30 — Test build cadef0c0 on DroidDeck 0.6.7 / org main 7bc35297 (CI only, not device-tested)
 - **Why:** retest logs on 948b9cbc: the G77 (Poco X3 GT) and G610 (Xiaomi 13T) on r32p1 drivers now take the bridge and get past gamescope (0935 works) but stop at Steam's first frame: the bridge cannot share one memory type with gamescope (`a resource allowing server types 0x2 gets no client type`, VK_ERROR_INVALID_EXTERNAL_HANDLE; reported to ASEbrahim). S21 FE (G78, bridge) reaches Steam. Lenovo TB373FU (G615): Venus Zink fails to load, even in software. DroidDeck 0.6.7 is out.
 - **Done:** org main 7bc35297 merged into `test/non-adreno-all` (now cadef0c0; backup ref `refs/backup/20261030/test-non-adreno-all-before-r13` = 948b9cbc). gamescope: this branch's patches renumbered 0920-0935 after main's new 0121-0125 (same tree either order), `gamescope-3.16.29-p24-nonadreno` released and pinned. MaliBridge v0.5.4.2. Drivers: PanVK-Mali-JM Android half v3.5, faux123 pairs v1.1.3 (libraries match the authors' hashes); RADV-Xclipse-upstream stays v1.8.0 (v1.9.0-RC1 experimental, 960-only main fix). Every driver's Linux half finds its libraries in the Ubuntu 26.04 runtime (ubuntu-r1-rc3), glibc 2.38 needed vs 2.43 there.
