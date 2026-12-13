@@ -2,6 +2,13 @@
 
 Newest first. Devices only; testers are not named here.
 
+## 2026-12-10 — RADV-Xclipse-upstream v1.9.5 (CI only, not device-tested)
+- **Why:** JimVulkan released v1.9.5 (`1fb017b`, 12-08, marked Latest). In the author's words: profile-guided builds (draw recording at about half the CPU time), Galaxy S26 (Xclipse 960) support with the vendor's binner and MSAA compression, purple textures in GTA V and RE games fixed, emulated float atomics, fp64, minLod and min/max sampler reduction where the hardware lacks them, faster draws on the Xclipse 530 and 920, opt-in 2 GB allocation limit and cooperative matrices. Upstream warns it can behave worse than v1.9.0 in some games and suggests keeping v1.9.0 at hand.
+- **Done:** workflow default `src_ref`, and the drivers.json Android tag, build `src_ref`, title and note moved to v1.9.5; README tables updated. The default RADV-Xclipse (v1.6.0-RC) is unchanged.
+- **Built:** run 48524916564 (push on 74e25c0). Linux half from `1fb017b` (Mesa 27.0.0-devel, no Mesa overlay, minimum glibc 2.38); Android half the author's `radv-xclipse-27.0.0-devel-1fb017b.zip` (minApi 34). Assets: Android 5,429,615 B, Linux 5,508,562 B, Pair 10,968,318 B.
+- **Released:** fork release `radv-xclipse-upstream` replaced in place, so the v1.9.0 files are no longer on it; rebuild with `src_ref=v1.9.0` to get them back.
+- **Open:** device test on Xclipse 960 (does Duckov's unstable lighting change; GTA V still renders correctly). Upstream PR #17 stays on v1.9.0, the version that was device-tested.
+
 ## 2026-12-01 — RADV-Xclipse-upstream v1.9.0 on Xclipse 960 (device-tested, short)
 - **Why:** on Xclipse 960, v1.8.0 showed texture corruption in DX11 games through DXVK. JimVulkan v1.9.0 lists fixes for 960 texture glitches (fe9b894, v1.9.0-RC1) and wrong textures in tessellated geometry (cc87fdf, v1.9.0).
 - **Built:** `radv-xclipse-upstream` pair from JimVulkan v1.9.0 (`cc87fdf`, Mesa 27.0.0-devel, no Mesa overlay), Android half the author's v1.9.0. Fork release rebuilt in place; current build run 46559653932.
